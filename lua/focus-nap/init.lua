@@ -26,6 +26,7 @@ end
 function M.toggle_focus_mode()
     local opt_win = vim.api.nvim_get_current_win()
     local is_win_lines_vis = vim.wo[opt_win].number
+    local is_diag_enabled = vim.diagnostic.is_enabled()
 
     -- Both lines and diagnostics are off(focus mode on) -- so turn off focus mode now
     if not is_win_lines_vis and not is_diag_enabled then
